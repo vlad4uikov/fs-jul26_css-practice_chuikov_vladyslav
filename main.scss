@@ -1,1 +1,169 @@
+$columnsCount: 2;
+$rankHW: 32px;
 
+@mixin grid-columns($columnsCount) {
+  grid-template-columns: repeat($columnsCount, 1fr);
+}
+
+body {
+  margin: 0;
+  padding: 30px 55px;
+
+  display: flex;
+  justify-content: center;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.people {
+  display: grid;
+  gap: 10px 10px;
+
+  @include grid-columns($columnsCount);
+}
+
+.person {
+  width: 200px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  border: 10px solid #fff;
+
+  border-radius: 10px;
+  
+  transition: all 1s;
+
+  &:hover{
+    background-color: #eee;
+    border: 10px solid #eee;
+
+    transform: scale(1.1);
+
+    .photo__image {
+      border-radius: 60px;
+    }
+
+    .extra {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+.article {
+  display: flex;
+}
+
+.photo {
+  display: flex;
+  position: relative;
+
+  align-items: center;
+
+  &__image {
+    height: 200px;
+    width: 200px;
+
+    border-radius: 200px;
+
+    margin-bottom: 8px;
+
+    transition: border-radius 1s;
+  }
+}
+
+.rank {
+  position: absolute;
+  right: 10px;
+
+  height: $rankHW;
+  width: $rankHW;
+
+  background-color: #fff;
+  border-radius: 50px;
+
+  color: #8B0000;
+  font-size: 16px;
+  line-height: $rankHW;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+}
+
+.name {
+  font-size: 20px;
+  color: #2F4F4F;
+
+  margin-bottom: 9px;
+
+}
+
+.extra {
+  visibility: hidden;
+  opacity: 0;
+
+  align-self: center;
+
+  top: 38px;
+
+  font-weight: 400;
+  font-size: 18px;
+
+  color: #000;
+
+  transition: all 1s;
+}
+
+.sport::after {
+  content: ', '
+}
+
+.pay {
+  &::before {
+    content: '$';
+  }
+
+  &::after {
+    content: 'M';
+  }
+}
+
+@media (min-width: 500) {
+  $columnsCount: 2;
+
+  body {
+    margin: 30px 35px;
+  }
+}
+
+@media (min-width: 750) {
+  $columnsCount: 2;
+
+  body {
+    margin: 30px 160px;
+  }
+}
+
+@media (min-width: 1000) {
+  $columnsCount: 4;
+
+  body {
+    margin: 30px 55px;
+  }
+}
+
+@media (min-width: 1500) {
+  $columnsCount: 4;
+
+  body {
+    margin: 30px 305px;
+  }
+}
